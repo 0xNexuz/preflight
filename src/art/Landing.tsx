@@ -12,7 +12,8 @@ import { clamp01 } from "./pure";
  * The story page. Hero: take off. Why: three ways an event gets you. Explode: the pipeline taken apart.
  * Map: the workspace flattened, so you know where to click. Final: land in the app.
  */
-export function Landing({ onCreate, error }: { onCreate: () => Promise<void>; error: string | null }) {
+/** `onBack` is set when a signed-in user is re-reading the tour: the buttons then return to their workspace and never create a new one. */
+export function Landing({ onCreate, error, onBack }: { onCreate: () => Promise<void>; error: string | null; onBack?: () => void }) {
   const [busy, setBusy] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
@@ -47,6 +48,10 @@ export function Landing({ onCreate, error }: { onCreate: () => Promise<void>; er
   }, []);
 
   const go = async () => {
+    if (onBack) {
+      onBack();
+      return;
+    }
     setBusy(true);
     try {
       await onCreate();
@@ -68,6 +73,7 @@ export function Landing({ onCreate, error }: { onCreate: () => Promise<void>; er
           <nav className="lp-nav" aria-label="On this page">
             <a href="#how">How it works</a>
             <a href="#map">Find your way</a>
+            {onBack && <button type="button" className="lp-navbtn" onClick={onBack}>My workspace</button>}
           </nav>
         </header>
         <div className="lp-herotext">
@@ -75,10 +81,10 @@ export function Landing({ onCreate, error }: { onCreate: () => Promise<void>; er
           <h1 id="lp-title">Know your hackathon rules before the deadline knows you.</h1>
           <p className="lp-lede">Paste the rules page of every event you are entering. Preflight pulls out the deadlines and requirements, proves each one with a quote from the page, and warns you when two events clash.</p>
           <div className="lp-cta">
-            <button className="btn lp-btn" disabled={busy} onClick={() => void go()}>{busy ? "Opening..." : "Open a private workspace"}</button>
+            <button className="btn lp-btn" disabled={busy} onClick={() => void go()}>{onBack ? "Back to my workspace" : busy ? "Opening..." : "Open a private workspace"}</button>
             <a className="lp-link" href="#how">See how it works <span aria-hidden="true">&darr;</span></a>
           </div>
-          <p className="lp-note">No account. Your workspace lives at a private link: keep it to yourself, anyone holding it can edit it.</p>
+          <p className="lp-note">{onBack ? "Your workspace is exactly as you left it." : "No account. Your workspace lives at a private link: keep it to yourself, anyone holding it can edit it."}</p>
           {error && <p className="err lp-err" role="alert">{error}</p>}
         </div>
       </section>
@@ -92,7 +98,7 @@ export function Landing({ onCreate, error }: { onCreate: () => Promise<void>; er
           <Pixel name="plane" className="lp-landed" />
           <h2 id="final-title">Cleared for takeoff.</h2>
           <p>Open a workspace, add your first event, and let Pip check the rules while you build.</p>
-          <button className="btn lp-btn" disabled={busy} onClick={() => void go()}>{busy ? "Opening..." : "Open a private workspace"}</button>
+          <button className="btn lp-btn" disabled={busy} onClick={() => void go()}>{onBack ? "Back to my workspace" : busy ? "Opening..." : "Open a private workspace"}</button>
           <p className="lp-fine">Preflight reads pages for you and can still be wrong. Always confirm the final deadline on the organiser&rsquo;s own page. What is stored: the rules text and links you add, your timezone, and a hash of your workspace link. Your network address is kept only as a one-way hash for a daily rate limit.</p>
         </div>
       </section>

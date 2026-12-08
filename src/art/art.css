@@ -37,6 +37,9 @@
 .lp-nav { display: flex; gap: 18px; font-size: 14px; }
 .lp-nav a { color: var(--night-ink); font-weight: 600; text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
 .lp-nav a:hover { border-color: var(--night-ink); }
+.lp-navbtn { font: inherit; font-weight: 700; color: var(--night-ink); background: transparent; border: 1.5px solid var(--night-ink); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.lp-navbtn:hover { background: rgba(255, 255, 255, 0.14); }
+.lp-navbtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .lp-herotext { position: relative; z-index: 3; text-align: center; max-width: 820px; margin: 0 auto; padding: calc(var(--skyH) + 4px) clamp(16px, 4vw, 40px) 0; }
 .lp-herotext h1 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 16px; font-weight: 650; }
 .lp-lede { font-size: clamp(15.5px, 1.6vw, 18px); color: #d6e2fa; margin: 0 auto 22px; max-width: 62ch; }

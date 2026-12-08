@@ -49,6 +49,7 @@ export default function App() {
     }
   });
   const [toast, setToast] = useState<string | null>(null);
+  const [tour, setTour] = useState(false);
   const now = useNow();
 
   const flash = (m: string) => {
@@ -103,6 +104,7 @@ export default function App() {
   const current = hackathons.find((h) => h.id === selected) ?? null;
 
   if (!token) return <Landing onCreate={create} error={error} />;
+  if (tour) return <Landing onCreate={create} error={error} onBack={() => { setTour(false); window.scrollTo(0, 0); }} />;
 
   return (
     <div className="shell">
@@ -116,6 +118,9 @@ export default function App() {
             <option key={z} value={z}>{z === BROWSER_TZ ? `${z} (this device)` : z}</option>
           ))}
         </select>
+        <button className="btn ghost small" onClick={() => { setTour(true); window.scrollTo(0, 0); }}>
+          How it works
+        </button>
         <button className="btn ghost small" onClick={() => {
           const link = `${location.origin}/#/w/${token}`;
           navigator.clipboard.writeText(link).then(() => flash("Private workspace link copied"), () => window.prompt("Copy your private workspace link:", link));
