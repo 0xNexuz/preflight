@@ -5,6 +5,9 @@ import type { Conflict, Finding, Hackathon, Rule } from "../shared/schema";
 import { findConflicts } from "../shared/conflicts";
 import { lintHackathon, usable } from "../shared/lint";
 import { countdownLabel, describeInZone, msUntil } from "../shared/time";
+import { Brand } from "./art/Brand";
+import { Landing } from "./art/Landing";
+import { Welcome, Flight } from "./art/Welcome";
 
 const BROWSER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const ZONES = Array.from(new Set([BROWSER_TZ, "UTC", "Africa/Lagos", "America/Los_Angeles", "America/New_York", "Europe/London", "Europe/Berlin", "Asia/Kolkata", "Asia/Singapore", "Asia/Tokyo", "Australia/Sydney"]));
@@ -75,7 +78,7 @@ export default function App() {
     if (token) void refresh(token);
   }, [token, refresh]);
 
-  const create = async () => {
+  const create = async (): Promise<void> => {
     try {
       const { token: t } = await api.createWorkspace();
       tokenStore.set(t);
@@ -135,42 +138,11 @@ export default function App() {
           {current ? (
             <Detail key={current.id} h={current} now={now} tz={tz} token={token} onChange={() => refresh(token)} onRemoved={async () => { await refresh(token); }} flash={flash} />
           ) : (
-            <div className="panel empty">{state ? "Add an event on the left, paste its rules page, and Preflight will check it." : "Loading your workspace..."}</div>
+            state ? <Welcome /> : <div className="panel empty">Loading your workspace...</div>
           )}
         </main>
       </div>
       {toast && <div className="toast" role="status">{toast}</div>}
-    </div>
-  );
-}
-
-function Brand() {
-  return (
-    <div className="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15171a" /><path d="M9 17l5 5 9-12" fill="none" stroke="#f3efe6" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      Preflight
-    </div>
-  );
-}
-
-function Landing({ onCreate, error }: { onCreate: () => void; error: string | null }) {
-  const [busy, setBusy] = useState(false);
-  return (
-    <div className="shell">
-      <header className="top"><Brand /></header>
-      <section className="hero">
-        <h1>Know your hackathon rules before the deadline knows you.</h1>
-        <p>Paste the rules page of every event you are entering. Preflight pulls out the deadlines and requirements, proves each one with a quote from the page, and warns you when two events clash.</p>
-        <button className="btn" disabled={busy} onClick={() => { setBusy(true); onCreate(); }}>Open a private workspace</button>
-        <p className="note" style={{ marginTop: 12 }}>No account. Your workspace lives at a private link: keep it to yourself, anyone holding it can edit it.</p>
-        {error && <p className="err" role="alert">{error}</p>}
-      </section>
-      <ol className="steps">
-        <li><b>1. Read</b>The page is fetched through a guarded fetcher that refuses private addresses and redirects into them.</li>
-        <li><b>2. Prove</b>Every rule must carry a quote that appears word for word on the page. Quotes that do not, are marked UNVERIFIED and never used.</li>
-        <li><b>3. Compute</b>Times are converted by code, not by the model: 11:59 PM PT becomes your local time, with daylight saving handled.</li>
-        <li><b>4. Cross-check</b>A second model, or a plain pattern scan, has to find the same date before a rule is called VERIFIED. Models can share mistakes, so always confirm on the organiser's page.</li>
-      </ol>
     </div>
   );
 }
@@ -296,6 +268,7 @@ function AddPanel({ token, existing, onDone }: { token: string; existing: Hackat
         )}
         <input type="text" placeholder="Project you are entering (optional)" aria-label="Project name" maxLength={80} value={project} onChange={(e) => setProject(e.target.value)} />
         <button className="btn" disabled={!!busy}>{busy ?? "Check these rules"}</button>
+        {busy && <Flight />}
       </form>
       {err && <p className="err" role="alert">{err}</p>}
       <p className="note" style={{ marginTop: 12 }}>
