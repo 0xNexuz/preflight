@@ -180,7 +180,15 @@ export function mergeAnalyses(input: MergeInput): Analysis {
     const prev = byId.get(r.id);
     if (!prev || rank[r.status] > rank[prev.status]) byId.set(r.id, r);
   }
-  const out = [...byId.values()].sort((a, b) => {
+  // The same sentence can come back under two categories. Show it once (strongest status wins)
+  // unless the two rules carry different instants, so a deadline and a freeze are never merged.
+  const bySentence = new Map<string, Rule>();
+  for (const r of byId.values()) {
+    const key = `${normalizeForMatch(r.quote)}|${r.instant ?? ""}`;
+    const prev = bySentence.get(key);
+    if (!prev || rank[r.status] > rank[prev.status]) bySentence.set(key, r);
+  }
+  const out = [...bySentence.values()].sort((a, b) => {
     if (a.instant && b.instant) return a.instant.localeCompare(b.instant);
     if (a.instant) return -1;
     if (b.instant) return 1;

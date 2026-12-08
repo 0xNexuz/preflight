@@ -2,7 +2,7 @@
 
 Owner: Eleazar (personal 0xNexuz entry). Event: Netlify Unwrapped Week 2, Track 2, closes Mon Dec 14 2026 11:59 PM PT (Tue Dec 15 08:59 Lagos). Plan: Netlify Free.
 
-## State (as of Dec 8 2026, 13:50 Lagos, after two production deploys)
+## State (as of Dec 8 2026, 14:30 Lagos; two production deploys so far, a third push is queued)
 | Area | Status |
 |---|---|
 | Deadline/timezone math, quote verification, cross-check merge, lint, conflicts, rule diff | IMPLEMENTED, VERIFIED by `npm test` |
@@ -21,10 +21,10 @@ Measured Dec 8: 16 of 300 used after one deploy and one extraction (deploy 15, A
 The budget guard's default prices over-counted a real extraction by about 7x ($0.0375 estimated vs about $0.005 real). Owner set on Dec 8 (names confirmed from a screenshot, values not seen by Claude): `AI_MONTHLY_BUDGET_USD=0.60`, `PRICE_A_IN_PER_MTOK=1`, `PRICE_A_OUT_PER_MTOK=5`, `PRICE_B_IN_PER_MTOK=0.5`, `PRICE_B_OUT_PER_MTOK=2`. They took effect with deploy `6b17fb8d`. Check: the in-app AI usage bar should read about 6%, not 15%. Unknown: whether partial hours of database compute are prorated (so the daily rule-watch stays off).
 
 ## Next authorised action
-Owner confirms in a browser: the new landing renders, no console errors, AI bar about 6%. Then pre-warm the 3 sample pages once, optionally run Preflight on the official rules page (https://www.netlify.com/unwrapped/rules/, it covers rules the microsite lacks), freeze `PROMPT_VERSION`, re-check the Usage page. Submit only after the last deploy. No new production deploy after Dec 14 11:59 PM PT until winners are announced (Dec 18).
+After the queued push (hero framing fix, layer-number fix, shared-budget label, duplicate-rule fix, README with screenshots in `docs/img/`; 168 tests pass locally): Owner confirms in a browser: the new landing renders, no console errors, AI bar about 6%. Then pre-warm the 3 sample pages once, optionally run Preflight on the official rules page (https://www.netlify.com/unwrapped/rules/, it covers rules the microsite lacks), freeze `PROMPT_VERSION`, re-check the Usage page. Submit only after the last deploy. No new production deploy after Dec 14 11:59 PM PT until winners are announced (Dec 18).
 
-## Known defects (seen live, not fixed)
-- The same rule can appear twice under different categories (merge dedupes within a category only). Fix is in `shared/merge.ts` and needs an attack test.
+## Known defects
+- FIXED locally Dec 8 (queued with the next push): the same sentence filed under two categories showed twice. `shared/merge.ts` now collapses same quote plus same instant; attack tests in `tests/merge.test.ts`. Not yet seen live.
 - A QUOTED rule can state more than its quote shows (weekly prizes). The quote check proves the quote exists, not that it covers the whole claim.
 
 ## Decisions
@@ -34,3 +34,4 @@ Owner confirms in a browser: the new landing renders, no console errors, AI bar 
 - Rule-watch is opt-in to protect Free-plan credits during judging.
 - Netlify deploys are scarce: every push to main builds (15 credits). Batch changes; commit locally and hold the push.
 - Do not claim the overnight change feed: the rule-watch is off.
+- README workspace screenshots use fixture state (real UI and merge code, scripted model output, hard-coded provider labels). They are captioned as such; never present them as live output.

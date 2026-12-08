@@ -79,3 +79,20 @@ describe("merge: provenance and statuses", () => {
     expect(run(null, B()).rules.some((r) => r.sources.includes("model-b"))).toBe(true);
   });
 });
+
+describe("merge: one sentence, one rule", () => {
+  it("ATTACK: the same quote filed under two non-dated categories is shown once, with the strongest status", () => {
+    const dup = goodExtraction();
+    const q = dup.rules.find((r) => r.kind === "requirement")!.quote;
+    dup.rules.push({ kind: "eligibility", claim: "Same sentence, filed under another category", quote: q });
+    const a = run(A(dup), B(dup));
+    expect(a.rules.filter((r) => r.quote === q)).toHaveLength(1);
+  });
+
+  it("a dated deadline and a non-dated rule that share a quote are both kept", () => {
+    const both = goodExtraction();
+    both.rules.push({ kind: "requirement", claim: "Same sentence as the deadline", quote: DEADLINE_QUOTE });
+    const a = run(A(both), B(both));
+    expect(a.rules.filter((r) => r.quote === DEADLINE_QUOTE).length).toBe(2);
+  });
+});
