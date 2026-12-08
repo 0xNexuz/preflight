@@ -10,7 +10,7 @@ const HELP: Record<number, Help> = {
   1: { title: "Top bar", what: "Pick the time zone every deadline is shown in, and copy your private workspace link.", tryIt: "Keep that link private: anyone who holds it can edit your workspace. Save it somewhere safe to return from another device." },
   2: { title: "Your events, soonest first", what: "Each event shows a countdown to its next verified deadline, plus block or warn pills when something needs you.", tryIt: "Click an event to open it on the right." },
   3: { title: "Add an event", what: "Paste a rules URL or the rules text, optionally name the project you are entering, then press Check these rules.", tryIt: "No page handy? Use the sample links at the bottom of the panel. They run through the same pipeline as a real page." },
-  4: { title: "AI usage this month", what: "A budget guard caps AI spend. Repeat pages come from a shared cache and cost nothing. If AI is not available, a deterministic date scan still runs.", tryIt: "It is a gauge only: nothing to click." },
+  4: { title: "Shared AI budget this month", what: "One budget guard caps AI spend for everyone using the site. Repeat pages come from a shared cache and cost nothing. If AI is not available, a deterministic date scan still runs.", tryIt: "It is a gauge only: nothing to click." },
   5: { title: "Clashes across your events", what: "Appears when events collide: bunched deadlines, a project barred from entering twice, prior-work rules, and deploy freezes.", tryIt: "Click an event name inside a clash to jump straight to it." },
   6: { title: "Preflight findings", what: "Block, warn and info items for the open event in plain words: time left, requirements you have not confirmed, deploy freezes, claims that could not be proven.", tryIt: "Work from the top. Block items come first." },
   7: { title: "Rules, with the evidence", what: "Every rule shows a status chip, the exact quote from the page, and the deadline in your time zone.", tryIt: "Tick “I have confirmed my submission meets this” on each requirement as you check it. Always confirm the final deadline on the organiser’s page." },
@@ -62,7 +62,7 @@ export function AppMap() {
                 <span className="map-cta">Check these rules</span>
               </Card>
               <Card n={4} sel={sel} onPick={setSel}>
-                <span className="map-h">AI usage this month</span>
+                <span className="map-h">Shared AI budget</span>
                 <span className="map-bar"><i /></span>
               </Card>
             </div>

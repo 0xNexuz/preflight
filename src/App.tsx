@@ -283,11 +283,11 @@ function AddPanel({ token, existing, onDone }: { token: string; existing: Hackat
 
 function AiPanel({ ai }: { ai: AppState["ai"] }) {
   return (
-    <section className="panel" aria-label="AI usage">
-      <h2>AI usage this month</h2>
+    <section className="panel" aria-label="Shared AI budget">
+      <h2>Shared AI budget this month</h2>
       <div className="bar" role="progressbar" aria-valuenow={ai.budgetUsedPct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${ai.budgetUsedPct}%` }} /></div>
       <p className="note" style={{ marginTop: 8 }}>
-        {ai.budgetUsedPct}% of the monthly budget guard used. Repeat pages are served from a shared cache and cost nothing.{" "}
+        {ai.budgetUsedPct}% of this month's AI budget is used. This is one budget shared by everyone using the site, not your own allowance. Repeat pages are served from a shared cache and cost nothing.{" "}
         {!ai.configured ? "AI is not configured on this deployment, so only the deterministic date scan runs." : !ai.verifier ? "Only one AI model is configured; deadlines are cross-checked by the pattern scan." : ""}
       </p>
     </section>
