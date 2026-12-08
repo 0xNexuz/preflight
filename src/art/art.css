@@ -20,8 +20,9 @@
 
 /* ---- hero ---------------------------------------------------------------------------------------- */
 .lp-hero { position: relative; isolation: isolate; overflow: hidden; background: #a9dcf5; color: #fff; padding-bottom: clamp(28px, 6vh, 64px); }
-.lp-sky { position: absolute; inset: 0 0 auto 0; height: var(--skyH); z-index: 0; }
-.sky-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lp-sky { position: absolute; inset: 0 0 auto 0; height: var(--skyH); z-index: 0; background: linear-gradient(#a9dcf5, #7cc3ea 55%, #d4eefb); }
+/* Sized by height and centred: narrow screens crop the sides, wide screens show more sky. The top is never cropped. */
+.sky-svg { position: absolute; left: 50%; bottom: 0; width: calc(var(--skyH) * 1200 / 560); height: var(--skyH); transform: translateX(-50%); overflow: visible; display: block; }
 .lp-kites { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lp-dome {
   position: absolute; left: -25%; right: -25%; top: calc(var(--skyH) - 88px); bottom: 0; z-index: 1;
@@ -113,15 +114,17 @@
 .xv-disclaimer { font-size: 12px; color: #b4c4e6; margin: 6px 0 0; }
 .xv-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
 
-/* the same layout without scroll-jacking: reduced motion, or a viewport too short to pin */
+/* No scroll-pinning: reduced motion, or a window too short to pin. The numbers pick the layer instead. */
+.xv-sub-tap { display: none; }
 @media (prefers-reduced-motion: reduce), (max-height: 600px) {
   .xv { height: auto; padding: 56px 0; }
   .xv-sticky { position: static; height: auto; display: block; overflow: visible; }
   .xv-body { display: block; height: auto; }
   .xv-stagewrap { height: auto; margin: 24px 0; }
   .xv-stage { height: auto; width: min(340px, 84vw); max-height: none; }
-  .xv-notes { display: block; }
-  .xv-notes > li { opacity: 1; transform: none; pointer-events: auto; margin-bottom: 30px; transition: none; }
+  .xv-sub-scroll { display: none; }
+  .xv-sub-tap { display: inline; }
+  .xv-dot { width: 44px; height: 44px; }
 }
 
 /* ---- app map ------------------------------------------------------------------------------------- */

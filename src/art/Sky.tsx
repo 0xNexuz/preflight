@@ -73,24 +73,21 @@ const BANK: Puff[] = [
   [830, 557, 98], [960, 535, 72], [1090, 561, 96], [1190, 541, 80],
 ];
 
+/** The scene is 1200 wide and is sized by height, so wide windows see more sky at the sides. Tiles repeat every 1200 units. */
+const WRAP = [-2400, -1200, 0, 1200, 2400, 3600];
+const WIDE_BANK: Puff[] = WRAP.flatMap((dx) => BANK.map((c): Puff => [c[0] + dx, c[1], c[2]]));
+
 /** The hero scene: sun, drifting clouds, cloud-built landmarks, and Pip's plane. */
 export function Sky() {
   return (
-    <svg className="sky-svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <svg className="sky-svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#a9dcf5" />
-          <stop offset="0.55" stopColor="#7cc3ea" />
-          <stop offset="1" stopColor="#d4eefb" />
-        </linearGradient>
         <radialGradient id="sunG" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#fffbe6" stopOpacity="0.95" />
           <stop offset="0.35" stopColor="#fff3c4" stopOpacity="0.55" />
           <stop offset="1" stopColor="#fff3c4" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="1200" height="560" fill="url(#skyG)" />
-
       <g className="par par-1">
         <circle className="sun-glow" cx="190" cy="215" r="230" fill="url(#sunG)" />
         <circle cx="190" cy="215" r="58" fill="#fffbe6" />
@@ -98,8 +95,7 @@ export function Sky() {
 
       <g className="par par-2">
         <g className="drift">
-          <g>{FAR.map((c, i) => <Cloud key={i} {...c} />)}</g>
-          <g transform="translate(1200 0)">{FAR.map((c, i) => <Cloud key={i} {...c} />)}</g>
+          {WRAP.map((dx) => <g key={dx} transform={`translate(${dx} 0)`}>{FAR.map((c, i) => <Cloud key={i} {...c} />)}</g>)}
         </g>
       </g>
 
@@ -120,8 +116,8 @@ export function Sky() {
       </g>
 
       <g className="par par-5">
-        <g fill="#cfe9f6" transform="translate(0 16)">{BANK.map((c, i) => <circle key={i} cx={c[0]} cy={c[1]} r={c[2]} />)}</g>
-        <g fill="#ffffff">{BANK.map((c, i) => <circle key={i} cx={c[0]} cy={c[1]} r={c[2]} />)}</g>
+        <g fill="#cfe9f6" transform="translate(0 16)">{WIDE_BANK.map((c, i) => <circle key={i} cx={c[0]} cy={c[1]} r={c[2]} />)}</g>
+        <g fill="#ffffff">{WIDE_BANK.map((c, i) => <circle key={i} cx={c[0]} cy={c[1]} r={c[2]} />)}</g>
       </g>
     </svg>
   );

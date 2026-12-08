@@ -75,6 +75,7 @@ export function Explode() {
     const sec = secRef.current;
     if (!sec) return;
     const staticMq = window.matchMedia(STATIC_MQ);
+    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let visible = false;
     const s = st.current;
@@ -127,7 +128,7 @@ export function Explode() {
       raf = 0;
       if (!visible) return;
       measure();
-      draw(false);
+      draw(reduceMq.matches);
       raf = requestAnimationFrame(loop);
     };
     const kick = () => {
@@ -158,7 +159,9 @@ export function Explode() {
     const sec = secRef.current;
     if (!sec) return;
     if (window.matchMedia(STATIC_MQ).matches) {
-      sec.querySelectorAll<HTMLElement>(".xv-notes > li")[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
+      st.current.activeT = i;
+      activeRef.current = i;
+      setActive(i);
       return;
     }
     const top = sec.getBoundingClientRect().top + window.scrollY;
@@ -172,7 +175,7 @@ export function Explode() {
         <div className="xv-head">
           <p className="lp-kicker">How it works</p>
           <h2 id="xv-title">Take it apart.</h2>
-          <p className="xv-sub">Scroll to pull Preflight into five layers. Pip rides down the stack; the dots are claims from a rules page falling through it.</p>
+          <p className="xv-sub"><span className="xv-sub-scroll">Scroll to pull Preflight into five layers. </span><span className="xv-sub-tap">Tap a number to pull Preflight into five layers. </span>Pip rides down the stack; the dots are claims from a rules page falling through it.</p>
         </div>
 
         <div className="xv-body">
